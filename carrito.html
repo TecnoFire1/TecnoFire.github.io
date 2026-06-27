@@ -1,0 +1,235 @@
+[22:39, 26/6/2026] Cienfuegos: }
+[22:50, 26/6/2026] Cienfuegos: <!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrito - TecnoFire</title>
+    <link rel="stylesheet" href="css/style.css?v=14">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* Estilos específicos para el carrito */
+        .carrito-container {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 20px;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        .carrito-container h1 {
+            text-align: center;
+            color: #e63946;
+            margin-bottom: 30px;
+        }
+        .producto-carrito {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 15px;
+            border-bottom: 1px solid #ddd;
+            transition: background 0.3s;
+        }
+        .producto-carrito:hover {
+            background: #f9f9f9;
+        }
+        .producto-carrito img {
+            border-radius: 8px;
+            object-fit: cover;
+        }
+        .producto-carrito .info {
+            flex: 1;
+        }
+        .producto-carrito .info h3 {
+            margin: 0 0 5px 0;
+            color: #333;
+        }
+        .producto-carrito .info p {
+            margin: 5px 0;
+            color: #666;
+        }
+        .producto-carrito .cantidad-control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .producto-carrito .cantidad-control button {
+            padding: 5px 12px;
+            background: #ddd;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1.1em;
+            transition: background 0.3s;
+        }
+        .producto-carrito .cantidad-control button:hover {
+            background: #bbb;
+        }
+        .producto-carrito .cantidad-control span {
+            font-weight: bold;
+            font-size: 1.1em;
+            min-width: 30px;
+            text-align: center;
+        }
+        .btn-eliminar {
+            background: #e63946;
+            color: #fff;
+            border: none;
+            padding: 5px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .btn-eliminar:hover {
+            background: #c62828;
+        }
+        .producto-carrito .subtotal {
+            font-weight: bold;
+            font-size: 1.1em;
+            color: #e63946;
+            min-width: 100px;
+            text-align: right;
+        }
+        .carrito-resumen {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f5f5f5;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .carrito-resumen .total {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #333;
+        }
+        .carrito-resumen .total span {
+            color: #e63946;
+        }
+        .carrito-resumen .acciones {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .btn-vaciar {
+            padding: 10px 20px;
+            background: #ff6b6b;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .btn-vaciar:hover {
+            background: #ee5a24;
+        }
+        .btn-comprar {
+            padding: 10px 30px;
+            background: #2ecc71;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1.1em;
+            transition: background 0.3s;
+        }
+        .btn-comprar:hover {
+            background: #27ae60;
+        }
+        .btn-seguir-comprando {
+            display: inline-block;
+            padding: 10px 20px;
+            background: #3498db;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+        .btn-seguir-comprando:hover {
+            background: #2980b9;
+        }
+        .carrito-vacio {
+            text-align: center;
+            padding: 60px 20px;
+        }
+        .carrito-vacio p {
+            font-size: 1.2em;
+            color: #666;
+            margin-bottom: 20px;
+        }
+        .carrito-vacio .icono {
+            font-size: 4em;
+            margin-bottom: 20px;
+        }
+        @media (max-width: 768px) {
+            .producto-carrito {
+                flex-direction: column;
+                text-align: center;
+            }
+            .producto-carrito .subtotal {
+                text-align: center;
+                width: 100%;
+            }
+            .carrito-resumen {
+                flex-direction: column;
+                text-align: center;
+            }
+            .carrito-resumen .acciones {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">🔥 TecnoFire</div>
+    <nav>
+        <a href="index.html">Inicio</a>
+        <a href="carrito.html">
+            <i class="fas fa-shopping-cart"></i> Carrito
+        </a>
+        <a href="ayuda.html">💡 Ayuda y sugerencias</a>
+        <div id="zonaUsuario"></div>
+    </nav>
+</header>
+
+<section class="carrito-container">
+    <h1>🛒 Mi Carrito</h1>
+    
+    <!-- Lista de productos del carrito -->
+    <div id="listaCarrito">
+        <!-- Los productos se cargarán aquí con JavaScript -->
+    </div>
+
+    <!-- Resumen del carrito -->
+    <div class="carrito-resumen" id="resumenCarrito" style="display:none;">
+        <div class="total">
+            Total: <span id="totalCarrito">C$ 0</span>
+        </div>
+        <div class="acciones">
+            <a href="index.html" class="btn-seguir-comprando">
+                <i class="fas fa-arrow-left"></i> Seguir comprando
+            </a>
+            <button class="btn-vaciar" id="vaciarCarrito">
+                🗑️ Vaciar carrito
+            </button>
+            <button class="btn-comprar" id="comprarBtn">
+                ✅ Finalizar compra
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- ============================
+     SCRIPTS
+     ============================ -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/config.js"></script>
+<script src="js/carrito.js"></script>
+<script src="js/nav.js"></script>
+</body>
+</html>

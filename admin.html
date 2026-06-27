@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Administrador - TecnoFire</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+    <h1>🔥 Panel Administrador TecnoFire</h1>
+</header>
+
+<!-- ========================= ESTADÍSTICAS ========================= -->
+<div class="estadisticas-container">
+    <div class="producto">
+        <h2>👥 Usuarios</h2>
+        <h1 id="totalUsuarios">0</h1>
+    </div>
+    <div class="producto">
+        <h2>📦 Productos</h2>
+        <h1 id="totalProductos">0</h1>
+    </div>
+    <div class="producto">
+        <h2>🛒 Compras</h2>
+        <h1 id="totalCompras">0</h1>
+    </div>
+    <div class="producto">
+        <h2>💰 Ingresos</h2>
+        <h1 id="totalIngresos">C$ 0</h1>
+    </div>
+</div>
+
+<!-- ========================= AGREGAR PRODUCTO ========================= -->
+<section class="admin-form">
+    <h2>➕ Agregar Producto</h2>
+    <form id="formProducto">
+        <input type="text" id="nombreProducto" placeholder="Nombre del producto" required>
+        <input type="number" id="precioProducto" placeholder="Precio" required>
+        <input type="text" id="imagenProducto" placeholder="Ruta de imagen" required>
+        <input type="number" id="stockProducto" placeholder="Stock disponible" required>
+        <button type="submit">Guardar Producto</button>
+    </form>
+</section>
+
+<!-- ========================= HISTORIAL COMPRAS ========================= -->
+<section class="historial-admin">
+    <h2>🛒 Historial de compras</h2>
+    <table class="tabla-compras">
+        <thead>
+            <tr>
+                <th>Cliente</th>
+                <th>Producto</th>
+                <th>Cantidad</th>
+                <th>Precio</th>
+                <th>Fecha</th>
+            </tr>
+        </thead>
+        <tbody id="listaCompras"></tbody>
+    </table>
+</section>
+
+<section class="historial-admin">
+    <h2>💡 Sugerencias recibidas</h2>
+    <table class="tabla-compras">
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>Correo</th>
+                <th>Mensaje</th>
+                <th>Fecha</th>
+            </tr>
+        </thead>
+        <tbody id="listaSugerencias"></tbody>
+    </table>
+</section>
+
+<!-- ========================= PRODUCTOS ========================= -->
+<section>
+    <h2>📦 Productos registrados</h2>
+    <div id="listaProductos"></div>
+</section>
+
+<div style="text-align:center;margin-top:20px;">
+    <a href="index.html">Volver al inicio</a>
+</div>
+
+<!-- ========================= SCRIPTS ========================= -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/config.js"></script>
+<script src="js/admin.js"></script>
+<script src="js/nav.js"></script>
+</body>
+</html>

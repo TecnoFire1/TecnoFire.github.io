@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TecnoFire</title>
+    <link rel="stylesheet" href="css/style.css?v=14">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">🔥TecnoFire🔥</div>
+    <nav>
+        <a href="index.html">Inicio</a>
+        <a href="carrito.html">
+            <i class="fas fa-shopping-cart"></i> Carrito
+        </a>
+        <a href="ayuda.html">💡 Ayuda y sugerencias</a>
+        
+        <!-- Zona dinámica para usuario logueado -->
+        <div id="zonaUsuario"></div>
+    </nav>
+</header>
+
+<section class="banner">
+    <h1>Bienvenido/a a TecnoFire</h1>
+    <p>Encuentra la mejor tecnología al mejor precio, 100% fuego en productos de calidad.🔥</p>
+</section>
+
+<section class="busqueda">
+    <input type="text" id="buscador" placeholder="Buscar producto...">
+</section>
+
+<section id="productos">
+    <h2>Nuestros Productos</h2>
+    <div class="contenedor-productos" id="listaProductos">
+        <!-- Los productos se cargarán aquí con JavaScript -->
+    </div>
+</section>
+
+<!-- ============================
+     SCRIPTS
+     ============================ -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/config.js"></script>
+<script src="js/index.js"></script>
+<script src="js/nav.js"></script>
+</body>
+</html>
